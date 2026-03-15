@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Skills Catalog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: #a0a0a0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(79, 172, 254, 0.5);
+        }
+
+        .lang-btn.active {
+            background: rgba(79, 172, 254, 0.2);
+            border-color: #4facfe;
+            color: #4facfe;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .last-updated {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4facfe;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            margin-top: 5px;
+        }
+
+        .category {
+            margin-bottom: 40px;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            color: #4facfe;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(79, 172, 254, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-icon {
+            font-size: 1.3rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(79, 172, 254, 0.4);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.05);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-name code {
+            font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+            background: rgba(79, 172, 254, 0.15);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #4facfe;
+        }
+
+        .skill-description {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .skill-tags {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            color: #a0a0a0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tag.primary {
+            background: rgba(79, 172, 254, 0.15);
+            color: #4facfe;
+            border-color: rgba(79, 172, 254, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #6c757d;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            border-color: rgba(79, 172, 254, 0.5);
+            box-shadow: 0 0 20px rgba(79, 172, 254, 0.2);
+        }
+
+        .search-box input::placeholder {
+            color: #6c757d;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats {
+                gap: 20px;
+            }
+
+            .stat-item {
+                padding: 15px 20px;
+            }
+
+            .lang-switch {
+                position: static;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="lang-switch">
+                <button class="lang-btn" onclick="switchLang('zh')">中文</button>
+                <button class="lang-btn active" onclick="switchLang('en')">English</button>
+            </div>
+            <h1 data-en="Claude Code Skills Catalog" data-zh="Claude Code 技能目录">Claude Code Skills Catalog</h1>
+            <p class="subtitle">D:\AI\skills\.claude\skills</p>
+            <p class="last-updated" data-en="Last Updated: 2026-01-17" data-zh="最后更新: 2026-01-17">Last Updated: 2026-01-17</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">35</div>
+                <div class="stat-label" data-en="Total Skills" data-zh="技能总数">Total Skills</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">8</div>
+                <div class="stat-label" data-en="Categories" data-zh="分类数量">Categories</div>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <span class="search-icon">&#128269;</span>
+            <input type="text" id="searchInput" data-en-placeholder="Search skills..." data-zh-placeholder="搜索技能..." placeholder="Search skills..." onkeyup="filterSkills()">
+        </div>
+
+        <!-- Document Processing -->
+        <div class="category">
+            <h2 class="category-title"><span class="category-icon">&#128196;</span> <span data-en="Document Processing" data-zh="文档处理">Document Processing</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><code>docx</code></div>
+                    <div class="skill-description" data-en="Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. Use when working with professional .docx documents." data-zh="全面的文档创建、编辑和分析功能，支持修订跟踪、批注、格式保留和文本提取。适用于处理专业的 Word 文档。">Comprehensive document creation, editing, and analysis with support for tracked changes, comments, formatting preservation, and text extraction. Use when working with professional .docx documents.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">Word</span>
+                        <span class="tag" data-en="Document" data-zh="文档">Document</span>
+                        <span class="tag" data-en="Track Changes" data-zh="修订跟踪">Track Changes</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>pdf</code></div>
+                    <div class="skill-description" data-en="Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. Perfect for programmatically processing PDF documents at scale." data-zh="全面的 PDF 处理工具包，支持提取文本和表格、创建新 PDF、合并/拆分文档以及处理表单。适合批量程序化处理 PDF 文档。">Comprehensive PDF manipulation toolkit for extracting text and tables, creating new PDFs, merging/splitting documents, and handling forms. Perfect for programmatically processing PDF documents at scale.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">PDF</span>
+                        <span class="tag" data-en="Extract" data-zh="提取">Extract</span>
+                        <span class="tag" data-en="Merge" data-zh="合并">Merge</span>
+                        <span class="tag" data-en="Forms" data-zh="表单">Forms</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>pptx</code></div>
+                    <div class="skill-description" data-en="Presentation creation, editing, and analysis. Create new presentations from scratch or using templates, modify content, work with layouts, add speaker notes, and more." data-zh="演示文稿创建、编辑和分析。可以从零创建或使用模板、修改内容、处理布局、添加演讲者备注等。">Presentation creation, editing, and analysis. Create new presentations from scratch or using templates, modify content, work with layouts, add speaker notes, and more.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">PowerPoint</span>
+                        <span class="tag" data-en="Presentation" data-zh="演示文稿">Presentation</span>
+                        <span class="tag" data-en="Slides" data-zh="幻灯片">Slides</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>xlsx</code></div>
+                    <div class="skill-description" data-en="Comprehensive spreadsheet creation, editing, and analysis with support for formulas, formatting, data analysis, and visualization. Work with Excel files for financial models and data processing." data-zh="全面的电子表格创建、编辑和分析功能，支持公式、格式、数据分析和可视化。适用于处理财务模型和数据处理的 Excel 文件。">Comprehensive spreadsheet creation, editing, and analysis with support for formulas, formatting, data analysis, and visualization. Work with Excel files for financial models and data processing.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">Excel</span>
+                        <span class="tag" data-en="Spreadsheet" data-zh="电子表格">Spreadsheet</span>
+                        <span class="tag" data-en="Formulas" data-zh="公式">Formulas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Design & Creative -->
+        <div class="category">
+            <h2 class="category-title"><span class="category-icon">&#127912;</span> <span data-en="Design & Creative" data-zh="设计与创意">Design & Creative</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><code>algorithmic-art</code></div>
+                    <div class="skill-description" data-en="Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use for generative art, flow fields, particle systems. Creates original algorithmic art with computational aesthetics." data-zh="使用 p5.js 创建算法艺术，具有种子随机性和交互式参数探索。适用于生成艺术、流场、粒子系统。创建具有计算美学的原创算法艺术。">Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use for generative art, flow fields, particle systems. Creates original algorithmic art with computational aesthetics.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">p5.js</span>
+                        <span class="tag" data-en="Generative" data-zh="生成式">Generative</span>
+                        <span class="tag" data-en="Art" data-zh="艺术">Art</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>frontend-design</code></div>
+                    <div class="skill-description" data-en="Create distinctive, production-grade frontend interfaces with high design quality. Use for web components, pages, dashboards, React components, HTML/CSS layouts. Generates creative, polished code avoiding generic AI aesthetics." data-zh="创建独特的生产级前端界面，具有高设计质量。适用于 Web 组件、页面、仪表板、React 组件、HTML/CSS 布局。生成创意精美的代码，避免通用 AI 美学。">Create distinctive, production-grade frontend interfaces with high design quality. Use for web components, pages, dashboards, React components, HTML/CSS layouts. Generates creative, polished code avoiding generic AI aesthetics.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Frontend" data-zh="前端">Frontend</span>
+                        <span class="tag" data-en="Design" data-zh="设计">Design</span>
+                        <span class="tag" data-en="Production" data-zh="生产级">Production</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>web-artifacts-builder</code></div>
+                    <div class="skill-description" data-en="Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using React, Tailwind CSS, and shadcn/ui. Use for complex artifacts requiring state management, routing, or 40+ pre-installed components." data-zh="一套用于创建复杂多组件 claude.ai HTML 产物的工具，使用 React、Tailwind CSS 和 shadcn/ui。适用于需要状态管理、路由或 40+ 预装组件的复杂产物。">Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using React, Tailwind CSS, and shadcn/ui. Use for complex artifacts requiring state management, routing, or 40+ pre-installed components.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">Artifacts</span>
+                        <span class="tag">React</span>
+                        <span class="tag">shadcn/ui</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>ui-ux-pro-max-skill-1.8.0</code></div>
+                    <div class="skill-description" data-en="AI-powered design intelligence toolkit providing searchable databases of UI styles, color palettes, font pairings, chart types, and UX guidelines. Works with multiple tech stacks (React, Vue, Tailwind, etc.)." data-zh="AI 驱动的设计智能工具包，提供可搜索的 UI 样式、配色方案、字体搭配、图表类型和 UX 指南数据库。支持多种技术栈（React、Vue、Tailwind 等）。">AI-powered design intelligence toolkit providing searchable databases of UI styles, color palettes, font pairings, chart types, and UX guidelines. Works with multiple tech stacks (React, Vue, Tailwind, etc.).</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">UI/UX</span>
+                        <span class="tag" data-en="Design" data-zh="设计">Design</span>
+                        <span class="tag" data-en="Colors" data-zh="配色">Colors</span>
+                        <span class="tag" data-en="Typography" data-zh="字体">Typography</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>artifacts-builder</code></div>
+                    <div class="skill-description" data-en="Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using React, Tailwind CSS, and shadcn/ui. Use for complex artifacts requiring state management or routing." data-zh="一套用于创建复杂多组件 claude.ai HTML 产物的工具，使用 React、Tailwind CSS 和 shadcn/ui。适用于需要状态管理或路由的复杂产物。">Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using React, Tailwind CSS, and shadcn/ui. Use for complex artifacts requiring state management or routing.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">Artifacts</span>
+                        <span class="tag">React</span>
+                        <span class="tag" data-en="Frontend" data-zh="前端">Frontend</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>canvas-design</code></div>
+                    <div class="skill-description" data-en="Create beautiful visual art in .png and .pdf documents using design philosophy. Use for posters, artwork, and static visual designs with original creative output." data-zh="使用设计理念创建精美的 PNG 和 PDF 视觉艺术作品。适用于海报、艺术品和静态视觉设计的原创输出。">Create beautiful visual art in .png and .pdf documents using design philosophy. Use for posters, artwork, and static visual designs with original creative output.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Art" data-zh="艺术">Art</span>
+                        <span class="tag" data-en="Design" data-zh="设计">Design</span>
+                        <span class="tag" data-en="Creative" data-zh="创意">Creative</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>brand-guidelines</code></div>
+                    <div class="skill-description" data-en="Applies Anthropic's official brand colors and typography to artifacts. Use when brand colors, style guidelines, or company design standards need to be applied." data-zh="将 Anthropic 官方品牌颜色和字体应用到产物中。适用于需要应用品牌颜色、样式指南或公司设计标准的场景。">Applies Anthropic's official brand colors and typography to artifacts. Use when brand colors, style guidelines, or company design standards need to be applied.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Branding" data-zh="品牌">Branding</span>
+                        <span class="tag" data-en="Colors" data-zh="配色">Colors</span>
+                        <span class="tag" data-en="Typography" data-zh="字体">Typography</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>theme-factory</code></div>
+                    <div class="skill-description" data-en="Toolkit for styling artifacts with themes. 10 pre-set themes with colors/fonts that can be applied to slides, docs, reports, HTML landing pages, etc. Can also generate custom themes." data-zh="用于为产物添加主题样式的工具包。提供 10 种预设主题（含配色/字体），可应用于幻灯片、文档、报告、HTML 落地页等。也支持生成自定义主题。">Toolkit for styling artifacts with themes. 10 pre-set themes with colors/fonts that can be applied to slides, docs, reports, HTML landing pages, etc. Can also generate custom themes.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Themes" data-zh="主题">Themes</span>
+                        <span class="tag" data-en="Styling" data-zh="样式">Styling</span>
+                        <span class="tag" data-en="Colors" data-zh="配色">Colors</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>slack-gif-creator</code></div>
+                    <div class="skill-description" data-en="Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable animation primitives (shake, bounce, move, kaleidoscope, etc.)." data-zh="创建针对 Slack 优化的动画 GIF 的工具包，提供大小限制验证器和可组合的动画原语（抖动、弹跳、移动、万花筒等）。">Toolkit for creating animated GIFs optimized for Slack, with validators for size constraints and composable animation primitives (shake, bounce, move, kaleidoscope, etc.).</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">GIF</span>
+                        <span class="tag" data-en="Animation" data-zh="动画">Animation</span>
+                        <span class="tag">Slack</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>image-enhancer</code></div>
+                    <div class="skill-description" data-en="Improves image quality, especially screenshots, by enhancing resolution, sharpness, and clarity. Perfect for preparing images for presentations, documentation, or social media." data-zh="提升图片质量，特别是截图，增强分辨率、锐度和清晰度。适合为演示文稿、文档或社交媒体准备图片。">Improves image quality, especially screenshots, by enhancing resolution, sharpness, and clarity. Perfect for preparing images for presentations, documentation, or social media.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Image" data-zh="图片">Image</span>
+                        <span class="tag" data-en="Enhancement" data-zh="增强">Enhancement</span>
+                        <span class="tag" data-en="Quality" data-zh="质量">Quality</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content & Writing -->
+        <div class="category">
+            <h2 class="category-title"><span class="category-icon">&#9997;</span> <span data-en="Content & Writing" data-zh="内容与写作">Content & Writing</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><code>doc-coauthoring</code></div>
+                    <div class="skill-description" data-en="Structured workflow for co-authoring documentation through three stages: Context Gathering, Refinement & Structure, and Reader Testing. Use for technical specs, proposals, decision docs, PRDs, and RFCs." data-zh="通过三个阶段进行文档协作的结构化工作流：上下文收集、细化与结构、读者测试。适用于技术规格、提案、决策文档、PRD 和 RFC。">Structured workflow for co-authoring documentation through three stages: Context Gathering, Refinement & Structure, and Reader Testing. Use for technical specs, proposals, decision docs, PRDs, and RFCs.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Docs" data-zh="文档">Docs</span>
+                        <span class="tag" data-en="Co-authoring" data-zh="协作">Co-authoring</span>
+                        <span class="tag" data-en="Workflow" data-zh="工作流">Workflow</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>content-research-writer</code></div>
+                    <div class="skill-description" data-en="Writing partner that helps research, outline, draft, and refine content. Conducts research, adds citations, improves hooks, provides section-by-section feedback while preserving your voice." data-zh="写作伙伴，帮助研究、大纲、草稿和润色内容。进行研究、添加引用、改进开头、提供逐节反馈，同时保持你的写作风格。">Writing partner that helps research, outline, draft, and refine content. Conducts research, adds citations, improves hooks, provides section-by-section feedback while preserving your voice.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Writing" data-zh="写作">Writing</span>
+                        <span class="tag" data-en="Research" data-zh="研究">Research</span>
+                        <span class="tag" data-en="Content" data-zh="内容">Content</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>changelog-generator</code></div>
+                    <div class="skill-description" data-en="Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear release notes." data-zh="通过分析提交历史、分类变更，将技术性提交转换为清晰的发布说明，自动创建面向用户的更新日志。">Automatically creates user-facing changelogs from git commits by analyzing commit history, categorizing changes, and transforming technical commits into clear release notes.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Changelog" data-zh="更新日志">Changelog</span>
+                        <span class="tag">Git</span>
+                        <span class="tag" data-en="Release Notes" data-zh="发布说明">Release Notes</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>internal-comms</code></div>
+                    <div class="skill-description" data-en="Resources for writing internal communications using company formats. Covers 3P updates, company newsletters, FAQ responses, status reports, leadership updates, and incident reports." data-zh="使用公司格式撰写内部沟通文档的资源。涵盖 3P 更新、公司简报、FAQ 回复、状态报告、领导层更新和事故报告。">Resources for writing internal communications using company formats. Covers 3P updates, company newsletters, FAQ responses, status reports, leadership updates, and incident reports.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Internal" data-zh="内部">Internal</span>
+                        <span class="tag" data-en="Communications" data-zh="沟通">Communications</span>
+                        <span class="tag" data-en="Reports" data-zh="报告">Reports</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>tailored-resume-generator</code></div>
+                    <div class="skill-description" data-en="Analyzes job descriptions and generates tailored resumes that highlight relevant experience, skills, and achievements. Optimizes for ATS and maximizes interview chances." data-zh="分析职位描述并生成定制简历，突出相关经验、技能和成就。针对 ATS 系统优化，最大化面试机会。">Analyzes job descriptions and generates tailored resumes that highlight relevant experience, skills, and achievements. Optimizes for ATS and maximizes interview chances.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Resume" data-zh="简历">Resume</span>
+                        <span class="tag" data-en="Job" data-zh="求职">Job</span>
+                        <span class="tag" data-en="Career" data-zh="职业">Career</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business & Research -->
+        <div class="category">
+            <h2 class="category-title"><span class="category-icon">&#128188;</span> <span data-en="Business & Research" data-zh="商业与研究">Business & Research</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><code>lead-research-assistant</code></div>
+                    <div class="skill-description" data-en="Identifies high-quality leads by analyzing your business, searching for target companies, and providing actionable contact strategies. Perfect for sales and business development." data-zh="通过分析你的业务、搜索目标公司并提供可操作的联系策略来识别高质量线索。非常适合销售和业务拓展。">Identifies high-quality leads by analyzing your business, searching for target companies, and providing actionable contact strategies. Perfect for sales and business development.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Leads" data-zh="线索">Leads</span>
+                        <span class="tag" data-en="Sales" data-zh="销售">Sales</span>
+                        <span class="tag" data-en="Research" data-zh="研究">Research</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>competitive-ads-extractor</code></div>
+                    <div class="skill-description" data-en="Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand messaging, problems highlighted, and creative approaches that work." data-zh="从广告库（Facebook、LinkedIn 等）提取和分析竞争对手的广告，了解其信息传递、突出的问题和有效的创意方法。">Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand messaging, problems highlighted, and creative approaches that work.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Ads" data-zh="广告">Ads</span>
+                        <span class="tag" data-en="Competitive" data-zh="竞品">Competitive</span>
+                        <span class="tag" data-en="Marketing" data-zh="营销">Marketing</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>meeting-insights-analyzer</code></div>
+                    <div class="skill-description" data-en="Analyzes meeting transcripts to uncover behavioral patterns, communication insights, and actionable feedback. Identifies conflict avoidance, filler words, conversation dominance, and listening opportunities." data-zh="分析会议记录，发现行为模式、沟通洞察和可操作的反馈。识别回避冲突、口头禅、对话主导权和倾听机会。">Analyzes meeting transcripts to uncover behavioral patterns, communication insights, and actionable feedback. Identifies conflict avoidance, filler words, conversation dominance, and listening opportunities.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Meetings" data-zh="会议">Meetings</span>
+                        <span class="tag" data-en="Analysis" data-zh="分析">Analysis</span>
+                        <span class="tag" data-en="Communication" data-zh="沟通">Communication</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>domain-name-brainstormer</code></div>
+                    <div class="skill-description" data-en="Generates creative domain name ideas for projects and checks availability across multiple TLDs (.com, .io, .dev, .ai, etc.). Saves hours of brainstorming and manual checking." data-zh="为项目生成创意域名，并检查多个顶级域名（.com、.io、.dev、.ai 等）的可用性。节省数小时的头脑风暴和手动检查时间。">Generates creative domain name ideas for projects and checks availability across multiple TLDs (.com, .io, .dev, .ai, etc.). Saves hours of brainstorming and manual checking.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Domain" data-zh="域名">Domain</span>
+                        <span class="tag" data-en="Naming" data-zh="命名">Naming</span>
+                        <span class="tag" data-en="Branding" data-zh="品牌">Branding</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Organization & Productivity -->
+        <div class="category">
+            <h2 class="category-title"><span class="category-icon">&#128193;</span> <span data-en="Organization & Productivity" data-zh="组织与效率">Organization & Productivity</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><code>file-organizer</code></div>
+                    <div class="skill-description" data-en="Intelligently organizes files and folders by understanding context, finding duplicates, suggesting better structures, and automating cleanup tasks. Reduces cognitive load for digital workspace organization." data-zh="智能整理文件和文件夹，理解上下文、查找重复项、建议更好的结构并自动化清理任务。减少数字工作空间组织的认知负担。">Intelligently organizes files and folders by understanding context, finding duplicates, suggesting better structures, and automating cleanup tasks. Reduces cognitive load for digital workspace organization.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Files" data-zh="文件">Files</span>
+                        <span class="tag" data-en="Organization" data-zh="整理">Organization</span>
+                        <span class="tag" data-en="Cleanup" data-zh="清理">Cleanup</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>invoice-organizer</code></div>
+                    <div class="skill-description" data-en="Automatically organizes invoices and receipts for tax preparation by reading files, extracting key information, renaming consistently, and sorting into logical folders." data-zh="自动整理发票和收据以备报税，读取文件、提取关键信息、统一重命名并分类到逻辑文件夹中。">Automatically organizes invoices and receipts for tax preparation by reading files, extracting key information, renaming consistently, and sorting into logical folders.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Invoice" data-zh="发票">Invoice</span>
+                        <span class="tag" data-en="Tax" data-zh="税务">Tax</span>
+                        <span class="tag" data-en="Finance" data-zh="财务">Finance</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>raffle-winner-picker</code></div>
+                    <div class="skill-description" data-en="Picks random winners from lists, spreadsheets, or Google Sheets for giveaways, raffles, and contests. Uses cryptographically secure random selection with transparency." data-zh="从列表、电子表格或 Google Sheets 中随机抽取赠品、抽奖和比赛的获奖者。使用加密安全的随机选择，过程透明。">Picks random winners from lists, spreadsheets, or Google Sheets for giveaways, raffles, and contests. Uses cryptographically secure random selection with transparency.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Random" data-zh="随机">Random</span>
+                        <span class="tag" data-en="Raffle" data-zh="抽奖">Raffle</span>
+                        <span class="tag" data-en="Giveaway" data-zh="赠品">Giveaway</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Development Tools -->
+        <div class="category">
+            <h2 class="category-title"><span class="category-icon">&#128187;</span> <span data-en="Development Tools" data-zh="开发工具">Development Tools</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><code>mcp-builder</code></div>
+                    <div class="skill-description" data-en="Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services. Supports Python (FastMCP) and Node/TypeScript (MCP SDK)." data-zh="创建高质量 MCP（模型上下文协议）服务器的指南，使 LLM 能够与外部服务交互。支持 Python (FastMCP) 和 Node/TypeScript (MCP SDK)。">Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services. Supports Python (FastMCP) and Node/TypeScript (MCP SDK).</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">MCP</span>
+                        <span class="tag" data-en="Server" data-zh="服务器">Server</span>
+                        <span class="tag" data-en="Integration" data-zh="集成">Integration</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>webapp-testing</code></div>
+                    <div class="skill-description" data-en="Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing screenshots, and viewing logs." data-zh="使用 Playwright 与本地 Web 应用交互和测试的工具包。支持验证前端功能、调试 UI 行为、捕获截图和查看日志。">Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing screenshots, and viewing logs.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Testing" data-zh="测试">Testing</span>
+                        <span class="tag">Playwright</span>
+                        <span class="tag">Web</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>langsmith-fetch</code></div>
+                    <div class="skill-description" data-en="Debug LangChain and LangGraph agents by fetching execution traces from LangSmith Studio. Analyze tool calls, check memory operations, examine agent performance." data-zh="通过从 LangSmith Studio 获取执行跟踪来调试 LangChain 和 LangGraph 代理。分析工具调用、检查内存操作、检查代理性能。">Debug LangChain and LangGraph agents by fetching execution traces from LangSmith Studio. Analyze tool calls, check memory operations, examine agent performance.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">LangChain</span>
+                        <span class="tag" data-en="Debug" data-zh="调试">Debug</span>
+                        <span class="tag" data-en="Traces" data-zh="跟踪">Traces</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>developer-growth-analysis</code></div>
+                    <div class="skill-description" data-en="Analyzes recent Claude Code chat history to identify coding patterns, development gaps, and areas for improvement. Curates relevant HackerNews learning resources and sends reports to Slack." data-zh="分析最近的 Claude Code 聊天记录，识别编码模式、开发差距和改进领域。整理相关的 HackerNews 学习资源并发送报告到 Slack。">Analyzes recent Claude Code chat history to identify coding patterns, development gaps, and areas for improvement. Curates relevant HackerNews learning resources and sends reports to Slack.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Growth" data-zh="成长">Growth</span>
+                        <span class="tag" data-en="Analysis" data-zh="分析">Analysis</span>
+                        <span class="tag" data-en="Learning" data-zh="学习">Learning</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>youtube-downloader</code></div>
+                    <div class="skill-description" data-en="Download YouTube videos with customizable quality and format options. Supports various quality settings (best, 1080p, 720p, etc.), multiple formats (mp4, webm, mkv), and audio-only MP3 downloads." data-zh="下载 YouTube 视频，可自定义质量和格式选项。支持多种质量设置（最佳、1080p、720p 等）、多种格式（mp4、webm、mkv）以及仅音频 MP3 下载。">Download YouTube videos with customizable quality and format options. Supports various quality settings (best, 1080p, 720p, etc.), multiple formats (mp4, webm, mkv), and audio-only MP3 downloads.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary">YouTube</span>
+                        <span class="tag" data-en="Download" data-zh="下载">Download</span>
+                        <span class="tag" data-en="Video" data-zh="视频">Video</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Integration & Connection -->
+        <div class="category">
+            <h2 class="category-title"><span class="category-icon">&#128279;</span> <span data-en="Integration & Connection" data-zh="集成与连接">Integration & Connection</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><code>connect</code></div>
+                    <div class="skill-description" data-en="Connect Claude to any app. Send emails, create issues, post messages, update databases - take real actions across Gmail, Slack, GitHub, Notion, and 1000+ services via Composio." data-zh="将 Claude 连接到任何应用。发送邮件、创建问题、发布消息、更新数据库 - 通过 Composio 在 Gmail、Slack、GitHub、Notion 和 1000+ 服务上执行真实操作。">Connect Claude to any app. Send emails, create issues, post messages, update databases - take real actions across Gmail, Slack, GitHub, Notion, and 1000+ services via Composio.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Integration" data-zh="集成">Integration</span>
+                        <span class="tag" data-en="Actions" data-zh="操作">Actions</span>
+                        <span class="tag">1000+ Apps</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>connect-apps</code></div>
+                    <div class="skill-description" data-en="Connect Claude to external apps like Gmail, Slack, GitHub via plugin. Actually send emails, create issues, post messages - not just generate text about it." data-zh="通过插件将 Claude 连接到 Gmail、Slack、GitHub 等外部应用。真正发送邮件、创建问题、发布消息 - 而不仅仅是生成相关文本。">Connect Claude to external apps like Gmail, Slack, GitHub via plugin. Actually send emails, create issues, post messages - not just generate text about it.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Plugin" data-zh="插件">Plugin</span>
+                        <span class="tag">Gmail</span>
+                        <span class="tag">Slack</span>
+                        <span class="tag">GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skill Management -->
+        <div class="category">
+            <h2 class="category-title"><span class="category-icon">&#128736;</span> <span data-en="Skill Management" data-zh="技能管理">Skill Management</span></h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><code>skill-creator</code></div>
+                    <div class="skill-description" data-en="Guide for creating effective Claude skills. Provides templates, best practices, and workflows for building skills that extend Claude's capabilities with specialized knowledge and tools." data-zh="创建有效 Claude 技能的指南。提供模板、最佳实践和工作流程，用于构建扩展 Claude 能力的专业知识和工具技能。">Guide for creating effective Claude skills. Provides templates, best practices, and workflows for building skills that extend Claude's capabilities with specialized knowledge and tools.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Create" data-zh="创建">Create</span>
+                        <span class="tag" data-en="Skills" data-zh="技能">Skills</span>
+                        <span class="tag" data-en="Template" data-zh="模板">Template</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-name"><code>skill-share</code></div>
+                    <div class="skill-description" data-en="Creates new Claude skills and automatically shares them on Slack using Rube for seamless team collaboration and skill discovery. Validates and packages skills for distribution." data-zh="创建新的 Claude 技能并通过 Rube 自动在 Slack 上分享，实现无缝团队协作和技能发现。验证并打包技能以供分发。">Creates new Claude skills and automatically shares them on Slack using Rube for seamless team collaboration and skill discovery. Validates and packages skills for distribution.</div>
+                    <div class="skill-tags">
+                        <span class="tag primary" data-en="Share" data-zh="分享">Share</span>
+                        <span class="tag">Slack</span>
+                        <span class="tag" data-en="Team" data-zh="团队">Team</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p data-en="Claude Code Skills Catalog | Generated with Claude Code" data-zh="Claude Code 技能目录 | 由 Claude Code 生成">Claude Code Skills Catalog | Generated with Claude Code</p>
+            <p style="margin-top: 10px;" data-en="Skills Directory: D:\AI\skills\.claude\skills" data-zh="技能目录: D:\AI\skills\.claude\skills">Skills Directory: D:\AI\skills\.claude\skills</p>
+        </footer>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+
+        function switchLang(lang) {
+            currentLang = lang;
+
+            // Update button states
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+
+            // Update search placeholder
+            const searchInput = document.getElementById('searchInput');
+            searchInput.placeholder = searchInput.getAttribute('data-' + lang + '-placeholder');
+
+            // Save preference
+            localStorage.setItem('skills-catalog-lang', lang);
+        }
+
+        function filterSkills() {
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            const skillCards = document.querySelectorAll('.skill-card');
+            const categories = document.querySelectorAll('.category');
+
+            skillCards.forEach(card => {
+                const name = card.querySelector('.skill-name').textContent.toLowerCase();
+                const descEl = card.querySelector('.skill-description');
+                const description = (descEl.getAttribute('data-' + currentLang) || descEl.textContent).toLowerCase();
+                const tags = card.querySelector('.skill-tags').textContent.toLowerCase();
+
+                if (name.includes(searchInput) || description.includes(searchInput) || tags.includes(searchInput)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Hide empty categories
+            categories.forEach(category => {
+                const grid = category.querySelector('.skills-grid');
+                const cards = grid.querySelectorAll('.skill-card');
+                let anyVisible = false;
+                cards.forEach(card => {
+                    if (card.style.display !== 'none') {
+                        anyVisible = true;
+                    }
+                });
+                category.style.display = anyVisible ? 'block' : 'none';
+            });
+        }
+
+        // Load saved language preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('skills-catalog-lang') || 'zh';
+            if (savedLang !== 'en') {
+                // Find and click the correct button
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    if (btn.textContent.includes('中文') && savedLang === 'zh') {
+                        btn.click();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
